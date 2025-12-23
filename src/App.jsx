@@ -2,6 +2,9 @@ import { useState } from "react";
 // import reactLogo from './assets/react.svg'
 // import viteLogo from '/vite.svg'
 import "./App.css";
+import { getProjectEnvVariables } from "./shared/projectEnvVariables";
+
+const projectEnvVariables = getProjectEnvVariables();
 
 function Square({ value, onSquareClicked }) {
   return (
@@ -89,7 +92,7 @@ export default function Game() {
   const [history, setHistory] = useState([Array(9).fill(null)]);
   const [currentMove, setCurrentMove] = useState(0);
   const currentSquares = history[currentMove];
-  const xIsNext = currentMove %2 == 0;
+  const xIsNext = currentMove % 2 == 0;
 
   function handlePlay(nextSquares) {
     const nextHistory = [...history.slice(0, currentMove + 1), nextSquares];
@@ -117,6 +120,9 @@ export default function Game() {
   });
 
   return (
+    <>
+    <div>{`Welcome to ${projectEnvVariables.envVariables.VITE_APPLICATION_NAME} v${projectEnvVariables.envVariables.VITE_APPLICATION_VERSION}`}</div>
+    <div></div>
     <div className="game">
       <div className="game-board">
         <Board xIsNext={xIsNext} onPlay={handlePlay} squares={currentSquares} />
@@ -125,6 +131,7 @@ export default function Game() {
         <ol>{moves}</ol>
       </div>
     </div>
+    </>
   );
 }
 
